@@ -189,6 +189,7 @@ The selected model's evaluation metrics are calculated using the uploaded labell
 
 10. Project Structure
 
+```text
 Edited-Genuine-ML-Assignment/
 │
 ├── app.py
@@ -212,6 +213,7 @@ Edited-Genuine-ML-Assignment/
 │
 └── results/
     └── model_comparison.csv
+```
 
 11. Conclusion
 
