@@ -17,10 +17,98 @@ st.set_page_config(
     page_icon="🔍",
     layout="wide"
 )
+st.markdown("""
+<style>
+    .stApp {
+        background-color: #0E1117;
+        color: #F0F2F6;
+    }
+
+    [data-testid="stHeader"] {
+        background-color: #0E1117;
+    }
+
+    [data-testid="stSidebar"] {
+        background-color: #161B22;
+    }
+
+    h1, h2, h3 {
+        color: #58A6FF !important;
+    }
+
+    p, label, span {
+        color: #F0F2F6;
+    }
+
+    [data-testid="stMetric"] {
+        background-color: #161B22;
+        border: 1px solid #30363D;
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    [data-testid="stFileUploader"] {
+        background-color: #161B22;
+        border: 1px dashed #58A6FF;
+        border-radius: 12px;
+        padding: 15px;
+    }
+    [data-testid="stSelectbox"] > div > div {
+    background-color: #161B22;
+    border: 1px solid #30363D;
+    border-radius: 10px;
+    color: #F0F2F6;
+}
+
+    [data-testid="stSelectbox"] label {
+    color: #58A6FF;
+    font-weight: 600;
+}
+    [data-testid="stDataFrame"] {
+        border: 1px solid #30363D;
+        border-radius: 10px;
+    }
+    /* Table styling */
+[data-testid="stDataFrame"] {
+    background-color: #161B22;
+    border: 1px solid #30363D;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Success messages */
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+/* Section spacing */
+h2 {
+    margin-top: 25px;
+    margin-bottom: 18px;
+}
+</style>
+""", unsafe_allow_html=True)
 from sklearn.metrics import classification_report
 
-st.title("Edited vs Genuine Image Classification")
-st.write("A Machine Learning-Based Image Forgery Detection System")
+st.markdown("""
+<div style="
+    background: linear-gradient(135deg, #161B22, #1F3A5F);
+    padding: 30px;
+    border-radius: 15px;
+    border-left: 5px solid #58A6FF;
+    margin-bottom: 30px;
+">
+    <h1 style="color: #58A6FF; margin-bottom: 8px;">
+        🔍 Edited vs Genuine Image Classification
+    </h1>
+    <p style="color: #C9D1D9; font-size: 18px; margin: 0;">
+        Machine Learning-Based Image Forgery Detection System
+    </p>
+    <p style="color: #8B949E; font-size: 14px; margin-top: 12px;">
+        Compare five machine learning algorithms using image-based features.
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
 lr_model = joblib.load("models/logistic_regression_model.pkl")
 dt_model = joblib.load("models/decision_tree_model.pkl")
@@ -37,7 +125,13 @@ models = {
     "Support Vector Machine": svm_model
 }
 
-st.header("Upload Test Dataset")
+st.markdown("""
+<h2 style="color:#58A6FF;">📂 Upload Test Dataset</h2>
+<p style="color:#8B949E; font-size:15px;">
+Upload your labelled CSV file containing the 22 extracted image features
+and the target label column.
+</p>
+""", unsafe_allow_html=True)
 
 uploaded_file = st.file_uploader(
     "Upload your test CSV file",
@@ -62,8 +156,9 @@ if uploaded_file is not None:
     st.write("Dataset Preview")
     st.dataframe(test_df.head())
 
-    st.header("Select Classification Model")
-
+    st.markdown("""
+<h2 style="color:#58A6FF;">⚙️ Select Classification Model</h2>
+""", unsafe_allow_html=True)
     model_name = st.selectbox(
         "Choose a Machine Learning Model",
         list(models.keys())
@@ -93,7 +188,9 @@ if uploaded_file is not None:
     auc = roc_auc_score(y_actual, y_prob)
     mcc = matthews_corrcoef(y_actual, y_pred)
 
-    st.header("Model Evaluation Results")
+    st.markdown("""
+<h2 style="color:#58A6FF;">📊 Model Evaluation Results</h2>
+""", unsafe_allow_html=True)
 
     col1, col2, col3 = st.columns(3)
 
@@ -106,7 +203,7 @@ if uploaded_file is not None:
     col4.metric("Recall", f"{recall:.4f}")
     col5.metric("F1 Score", f"{f1:.4f}")
     col6.metric("MCC", f"{mcc:.4f}")
-    st.header("Confusion Matrix")
+    st.markdown("## 🧩 Confusion Matrix", unsafe_allow_html=True)
     cm = confusion_matrix(y_actual, y_pred)
     cm_df = pd.DataFrame(
         cm,
@@ -114,7 +211,7 @@ if uploaded_file is not None:
         columns=["Predicted Genuine", "Predicted Edited"]
     )
     st.dataframe(cm_df)
-    st.header("Classification Report")
+    st.markdown("## 📋 Classification Report", unsafe_allow_html=True)
 
     report = classification_report(
         y_actual,
@@ -127,7 +224,7 @@ if uploaded_file is not None:
     report_df = pd.DataFrame(report).transpose()
 
     st.dataframe(report_df.round(4))
-    st.header("Comparison of All ML Models")
+    st.markdown("## 🏆 Comparison of All ML Models", unsafe_allow_html=True)
 
     comparison_df = pd.read_csv("results/model_comparison.csv")
 
