@@ -47,6 +47,15 @@ uploaded_file = st.file_uploader(
 if uploaded_file is not None:
 
     test_df = pd.read_csv(uploaded_file)
+    required_columns = list(scaler.feature_names_in_) + ["label"]
+    missing_columns = [
+        col for col in required_columns
+        if col not in test_df.columns
+    ]
+
+    if missing_columns:
+        st.error(f"Invalid CSV! Missing required columns: {missing_columns}")
+        st.stop()
 
     st.success("File uploaded successfully!")
 
@@ -63,19 +72,20 @@ if uploaded_file is not None:
     st.write("Selected Model:", model_name)
 
     selected_model = models[model_name]
-
-    # Separate input features and actual labels
+    
+    if not test_df["label"].isin([0, 1]).all():
+        st.error("Invalid labels! The label column must contain only 0 (Genuine) or 1 (Edited).")
+        st.stop()
     X_uploaded = test_df.drop("label", axis=1)
     y_actual = test_df["label"]
-
-    # Scale input features
+    X_uploaded = X_uploaded.apply(pd.to_numeric, errors="coerce")
+    if X_uploaded.isnull().any().any():
+        st.error("Invalid data! All feature columns must contain numeric values.")
+        st.stop()
     X_scaled = scaler.transform(X_uploaded)
-
-    # Generate predictions
     y_pred = selected_model.predict(X_scaled)
     y_prob = selected_model.predict_proba(X_scaled)[:, 1]
 
-    # Calculate evaluation metrics
     accuracy = accuracy_score(y_actual, y_pred)
     precision = precision_score(y_actual, y_pred, zero_division=0)
     recall = recall_score(y_actual, y_pred, zero_division=0)
@@ -83,7 +93,6 @@ if uploaded_file is not None:
     auc = roc_auc_score(y_actual, y_prob)
     mcc = matthews_corrcoef(y_actual, y_pred)
 
-    # Display evaluation results
     st.header("Model Evaluation Results")
 
     col1, col2, col3 = st.columns(3)
