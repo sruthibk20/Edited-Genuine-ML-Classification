@@ -1,53 +1,80 @@
-Edited vs Genuine Image Classification Using Machine Learning
+# Edited vs Genuine Image Classification Using Machine Learning
 
-1. Problem Statement
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Accuracy](https://img.shields.io/badge/Accuracy-85.45%25-success)
+![Classification](https://img.shields.io/badge/Classification-Binary-blue)
 
-Image manipulation has become increasingly common with the availability of digital image editing tools. Identifying whether an image is genuine or has been modified is an important challenge in digital image forensics.
+A machine learning-based image forgery detection system that
+classifies images as Genuine or Edited using Error Level Analysis
+(ELA), Local Binary Patterns (LBP), and statistical image features.
 
-The objective of this project is to develop a Machine Learning-based image classification system that distinguishes between genuine and edited images using numerical image features.
+## Live Application
 
-Five Machine Learning classification algorithms are implemented and evaluated on the same dataset. Their performance is compared using Accuracy, AUC, Precision, Recall, F1-score and Matthews Correlation Coefficient (MCC) to identify the best-performing model.
+- [Live Streamlit Demo](https://image-forensics-sruthi.streamlit.app/)
+- [Download Test Dataset](https://github.com/sruthibk20/Edited-Genuine-ML-Classification/raw/main/test_data.csv)
 
-2. Dataset Description
+## 1. Problem Statement
 
-Dataset Name: CASIA 2.0 Image Tampering Detection Dataset
+With the increasing availability of digital image editing tools,
+identifying manipulated images has become an important challenge
+in digital image forensics.
 
-Dataset Source: Kaggle
+This project aims to develop a machine learning-based classification
+system that distinguishes genuine images from edited images using
+extracted numerical image features.
 
-Dataset Link: https://www.kaggle.com/datasets/divg07/casia-20-image-tampering-detection-dataset
+Five machine learning classification algorithms are implemented
+and evaluated on the same dataset using six performance metrics
+to identify the most effective classification model.
 
-The CASIA 2.0 dataset contains authentic and tampered images used for image forgery detection.
+## 2. Dataset Description
 
-Dataset Details
+- **Dataset:** CASIA 2.0 Image Tampering Detection Dataset
+- **Source:** Kaggle
+- **Classification Type:** Binary Classification
+- **Total Instances:** 12,614
+- **Extracted Features:** 22
 
-| Category | Number of Images |
-|---|---:|
-| Authentic Images (Au) | 7,491 |
-| Tampered Images (Tp) | 5,123 |
-| Total Images | 12,614 |
+[Dataset Source](https://www.kaggle.com/datasets/divg07/casia-20-image-tampering-detection-dataset)
 
-Class Labels:
+### Class Distribution
 
-- 0 – Genuine
-- 1 – Edited
+| Category | Label | Number of Images |
+|---|---:|---:|
+| Genuine Images (Au) | 0 | 7,491 |
+| Edited Images (Tp) | 1 | 5,123 |
+| **Total** | | **12,614** |
 
-The dataset contains 12,614 image samples. The ground-truth masks supplied for tampered images are used as reference information and are not counted as additional classification samples.
+The ground-truth masks provided for tampered images are reference
+annotations and are not considered additional classification samples.
 
-Dataset Splitting:
+### Dataset Splitting
 
-The dataset was divided into training and testing sets using an 80:20 stratified split.
+The dataset was divided using an 80:20 stratified train-test split
+with a random state of 42.
 
 | Dataset | Number of Samples |
 |---|---:|
 | Training Set | 10,091 |
 | Testing Set | 2,523 |
-| Total | 12,614 |
+| **Total** | **12,614** |
 
-Feature Extraction:
+All 12,614 images were successfully processed without extraction
+failures or missing feature values.
 
-A total of 22 numerical features were extracted from each image.
+## 3. Feature Extraction
 
-1. Error Level Analysis (ELA) Features – 6
+A total of 22 numerical features were extracted from each image
+using three feature extraction techniques.
+
+### Error Level Analysis (ELA) — 6 Features
+
+ELA captures differences between an image and its recompressed
+version, which may reveal compression inconsistencies associated
+with image manipulation.
+
 - ELA Mean
 - ELA Standard Deviation
 - ELA Minimum
@@ -55,11 +82,14 @@ A total of 22 numerical features were extracted from each image.
 - ELA Median
 - ELA Variance
 
-2. Local Binary Pattern (LBP) Features – 10
+### Local Binary Pattern (LBP) — 10 Features
 
-Ten LBP histogram features were extracted to represent local image texture patterns.
+LBP is a texture descriptor used to capture local image patterns.
+Ten normalized LBP histogram features were extracted to represent
+the texture distribution of each image.
 
-3. Image Statistical Features – 6
+### Statistical Image Features — 6 Features
+
 - Grayscale Mean
 - Grayscale Standard Deviation
 - Grayscale Entropy
@@ -67,130 +97,192 @@ Ten LBP histogram features were extracted to represent local image texture patte
 - Green Channel Mean
 - Blue Channel Mean
 
-These features are used as inputs to the five Machine Learning classification algorithms.
+| Feature Category | Number of Features |
+|---|---:|
+| ELA Features | 6 |
+| LBP Texture Features | 10 |
+| Statistical Features | 6 |
+| **Total** | **22** |
 
-3. GitHub Repository Link
+## 4. Project Workflow
 
-GitHub Repository: https://github.com/sruthibk20/Edited-Genuine-ML-Classification
+```text
+CASIA 2.0 Image Dataset
+          |
+          v
+Image Preprocessing
+          |
+          v
+Feature Extraction (ELA + LBP + Statistics)
+          |
+          v
+Numerical Feature Dataset (CSV)
+          |
+          v
+Stratified Train-Test Split (80:20)
+          |
+          v
+Feature Standardization
+          |
+          v
+Training Five ML Classifiers
+          |
+          v
+Model Evaluation and Comparison
+          |
+          v
+Save Trained Models and Scaler
+          |
+          v
+Streamlit Application and Deployment
+```
 
-The repository contains:
-- Python source code for feature extraction and model training.
-- Streamlit application source code.
-- Extracted image feature dataset.
-- Five trained Machine Learning model files.
-- Saved feature scaler.
-- Model performance comparison results.
-- Test dataset.
-- Requirements file.
+## 5. Machine Learning Models
 
-4. Models Implemented
+Five classification algorithms were implemented using Scikit-learn.
 
-Five Machine Learning classification algorithms were implemented using Python and Scikit-learn.
-    1. Logistic Regression
-        A supervised classification algorithm used as a baseline model for distinguishing between genuine and edited images.
+| Algorithm | Description |
+|---|---|
+| Logistic Regression | Linear classification algorithm used as a baseline model. |
+| Decision Tree | Classifies samples using feature-based decision rules. |
+| K-Nearest Neighbors (KNN) | Distance-based classification using five nearest neighbors. |
+| Gaussian Naive Bayes | Probabilistic classification based on Gaussian feature distributions. |
+| Support Vector Machine (SVM) | Nonlinear classification using an RBF kernel. |
 
-    2. Decision Tree
-        A tree-based classification algorithm that makes predictions using feature-based decision rules.
+### Data Preprocessing
 
-    3. K-Nearest Neighbors (KNN)
-        A distance-based algorithm that classifies samples based on their nearest training data points.
+StandardScaler was used to standardize the numerical features.
 
-    4. Gaussian Naive Bayes
-        A probabilistic classification algorithm based on Bayes' theorem and the Gaussian distribution assumption.
+The scaler was fitted exclusively on the training dataset and
+then applied to the testing dataset to prevent preprocessing
+data leakage.
 
-    5. Support Vector Machine (SVM)
-        A supervised learning algorithm that uses an RBF kernel to classify images by finding an effective decision boundary between the two classes.
+The image filename was excluded from the input features to avoid
+learning accidental filename patterns rather than image properties.
 
-    StandardScaler was used for feature scaling. It was fitted on the training data and then applied to the testing data.
+## 6. Model Performance Comparison
 
-5. Model Performance Comparison
+All five models were evaluated using the same held-out test set
+containing 2,523 samples.
 
-All five models were evaluated using the same held-out test dataset containing 2,523 samples.
-
-The following table presents the results obtained for all six evaluation metrics.
-
-| ML Model Name | Accuracy | AUC | Precision | Recall | F1 | MCC |
+| ML Model | Accuracy | AUC | Precision | Recall | F1 Score | MCC |
 |---|---:|---:|---:|---:|---:|---:|
-| Logistic Regression | 0.8526 | 0.9248 | 0.7837 | 0.8800 | 0.8290 | 0.7038 |
+| Logistic Regression | 0.8526 | **0.9248** | **0.7837** | 0.8800 | 0.8290 | 0.7038 |
 | Decision Tree | 0.7911 | 0.7842 | 0.7408 | 0.7473 | 0.7441 | 0.5676 |
 | KNN | 0.8022 | 0.8764 | 0.7256 | 0.8254 | 0.7723 | 0.6026 |
-| Naive Bayes | 0.7836 | 0.8356 | 0.7236 | 0.7561 | 0.7395 | 0.5550 |
-| Support Vector Machine | **0.8545** | 0.9193 | 0.7760 | **0.9024** | **0.8345** | **0.7124** |
+| Gaussian Naive Bayes | 0.7836 | 0.8356 | 0.7236 | 0.7561 | 0.7395 | 0.5550 |
+| SVM | **0.8545** | 0.9193 | 0.7760 | **0.9024** | **0.8345** | **0.7124** |
 
-6. Observations on Model Performance
+Bold values represent the highest performance achieved for each metric.
 
-The following observations were made based on the evaluation results obtained from the selected test dataset.
+## 7. Observations on Model Performance
 
-| ML Model Name | Observation about Model Performance |
+| ML Model | Performance Observation |
 |---|---|
-| Logistic Regression | Achieved 85.26% accuracy and the highest AUC of 0.9248. It also achieved the highest precision of 0.7837 among the five models. |
-| Decision Tree | Achieved 79.11% accuracy. Its performance was comparatively lower across the evaluation metrics on the selected test dataset. |
-| KNN | Achieved 80.22% accuracy and 82.54% recall. It performed better than Decision Tree and Naive Bayes in terms of accuracy. |
-| Naive Bayes | Achieved 78.36% accuracy, the lowest accuracy among the five implemented models on this test dataset. |
-| Support Vector Machine | Achieved the highest accuracy of 85.45%, recall of 90.24%, F1-score of 0.8345 and MCC of 0.7124. It demonstrated the best overall performance based on these metrics. |
-| Overall Winner for the Dataset | Support Vector Machine (SVM) was identified as the overall best-performing model for this dataset.|
+| Logistic Regression | Achieved 85.26% accuracy and recorded the highest AUC and precision, indicating strong discrimination between the two classes. |
+| Decision Tree | Achieved 79.11% accuracy. Its performance was comparatively lower than Logistic Regression and SVM, with the lowest recall and AUC among the evaluated models. |
+| KNN | Achieved 80.22% accuracy and 82.54% recall. It performed better than Decision Tree and Gaussian Naive Bayes in overall accuracy. |
+| Gaussian Naive Bayes | Achieved 78.36% accuracy and recorded the lowest accuracy and MCC among the five classifiers. Dependencies between extracted features may limit the effectiveness of its conditional independence assumption. |
+| Support Vector Machine | Achieved the highest accuracy, recall, F1-score and MCC, demonstrating the strongest overall performance on the selected test dataset. |
 
-Its evaluation results were:
+### Best Performing Model — Support Vector Machine
 
-- Accuracy: 0.8545 (85.45%)
-- AUC: 0.9193 (91.93%)
-- Precision: 0.7760 (77.60%)
-- Recall: 0.9024 (90.24%)
-- F1-score: 0.8345 (83.45%)
-- MCC: 0.7124
+| Evaluation Metric | Score |
+|---|---:|
+| Accuracy | 85.45% |
+| ROC-AUC | 92% approx. |
+| Precision | 77.60% |
+| Recall | 90.24% |
+| F1 Score | 83.45% |
+| MCC | 0.7124 |
 
-SVM achieved the highest accuracy, recall, F1-score and MCC among the five implemented algorithms.
+Support Vector Machine achieved the best overall performance
+on the selected test split, particularly in detecting edited images.
 
-However, Logistic Regression achieved a slightly higher AUC and precision. Therefore, the choice of the best model may depend on the evaluation metric considered most important.
+Its recall of 90.24% indicates that it correctly identified
+approximately 90 out of every 100 edited images in the test dataset.
 
-7. Evaluation Metrics Used
+Logistic Regression achieved a higher ROC-AUC of 0.9248
+and higher precision of 0.7837. Therefore, model selection
+may depend on the metric prioritized by the application.
 
-The following metrics were used to evaluate the classification models:
+## 8. Evaluation Metrics
 
-- Accuracy: Measures the proportion of correctly classified samples.
-- AUC: Measures the ability of the model to distinguish between the two classes.
-- Precision: Measures the proportion of correctly predicted edited images among all images predicted as edited.
-- Recall: Measures the proportion of actual edited images correctly identified by the model.
-- F1-score: Represents the harmonic mean of precision and recall.
-- MCC: Measures the quality of binary classification by considering true positives, true negatives, false positives and false negatives.
+The following six metrics were used to evaluate model performance.
 
-8. Streamlit Web Application
+| Metric | Description |
+|---|---|
+| Accuracy | Proportion of correctly classified samples. |
+| ROC-AUC | Measures the ability to distinguish between the two classes across classification thresholds. |
+| Precision | Proportion of predicted edited images that are actually edited. |
+| Recall | Proportion of actual edited images correctly identified. |
+| F1 Score | Harmonic mean of precision and recall. |
+| MCC | Measures binary classification quality using true positives, true negatives, false positives and false negatives. |
 
-An interactive web application was developed using Streamlit and deployed through Streamlit Community Cloud.
+Edited images, represented by label 1, were treated as the
+positive class during binary classification evaluation.
 
-Live Application: https://image-forensics-sruthi.streamlit.app/
+## 9. Streamlit Web Application
 
-Application Features
+An interactive web application was developed using Streamlit
+and deployed through Streamlit Community Cloud.
 
-- Upload a test dataset in CSV format.
-- Select any one of the five Machine Learning models.
-- View Accuracy, AUC, Precision, Recall, F1-score and MCC.
-- View the confusion matrix.
-- View the classification report.
-- Compare the performance of all five algorithms.
-- Validate uploaded CSV files for missing columns, invalid labels and non-numeric feature values.
+### Live Demo
 
-The selected model's evaluation metrics are calculated using the uploaded labelled test dataset. The comparison table displays the saved results from the model training and evaluation process.
+[Open Image Forgery Classification Dashboard](https://image-forensics-sruthi.streamlit.app/)
 
-9. Technologies Used
+### Application Features
+
+- Interactive CSV file upload.
+- Uploaded dataset preview.
+- Selection of five trained machine learning models.
+- Dynamic evaluation of six classification metrics.
+- Confusion matrix visualization.
+- Class-wise classification report.
+- Performance comparison of all five classifiers.
+- Dark-themed dashboard.
+- Input validation for missing feature columns.
+- Validation of incorrect class labels.
+- Detection of non-numeric feature values.
+
+The selected model's evaluation metrics are calculated dynamically
+using the uploaded labelled dataset.
+
+The overall comparison table displays the saved evaluation results
+from the original training experiment.
+
+### How to Use the Application
+
+1. Open the live Streamlit application.
+2. Download the provided test dataset:
+   [test_data.csv](https://github.com/sruthibk20/Edited-Genuine-ML-Classification/raw/main/test_data.csv)
+3. Upload the CSV file to the application.
+4. Select a machine learning classifier.
+5. View the evaluation metrics, confusion matrix and classification report.
+6. Compare the performance of all five models.
+
+The provided test dataset contains 2,523 samples with 22 numerical
+features and one target label column.
+
+## 10. Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Programming language |
 | Pandas | Data handling and preprocessing |
-| NumPy | Numerical operations |
-| Scikit-learn | Machine Learning algorithms and evaluation |
-| Joblib | Saving and loading trained models |
-| Pillow | Image processing |
-| Scikit-image | LBP feature extraction |
-| Streamlit | Web application development |
+| NumPy | Numerical computations |
+| Scikit-learn | Model training and evaluation |
+| Scikit-image | Texture feature extraction using LBP |
+| Pillow | Image processing and ELA |
+| Joblib | Model serialization |
+| Streamlit | Interactive web application |
 | Git and GitHub | Version control and source code hosting |
-| Streamlit Community Cloud | Application deployment |
+| Streamlit Community Cloud | Cloud deployment |
 
-10. Project Structure
+## 11. Project Structure
 
 ```text
-Edited-Genuine-ML-Assignment/
+Edited-Genuine-ML-Classification/
 │
 ├── app.py
 ├── count_images.py
@@ -199,6 +291,7 @@ Edited-Genuine-ML-Assignment/
 ├── requirements.txt
 ├── test_data.csv
 ├── README.md
+├── .gitignore
 │
 ├── dataset_features/
 │   └── image_features.csv
@@ -215,19 +308,115 @@ Edited-Genuine-ML-Assignment/
     └── model_comparison.csv
 ```
 
-11. Conclusion
+## 12. Installation and Local Setup
 
-This project demonstrates the use of Machine Learning algorithms for image forgery classification using numerical features extracted from images.
+### Step 1: Clone the Repository
 
-Five classification algorithms were implemented and evaluated using six performance metrics. Among the implemented algorithms, Support Vector Machine achieved the best overall performance on the selected test dataset, with an accuracy of 85.45%.
+```bash
+git clone https://github.com/sruthibk20/Edited-Genuine-ML-Classification.git
+```
 
-An interactive Streamlit application was also developed and deployed, allowing users to upload test datasets, select classification models and view their evaluation results.
+### Step 2: Navigate to the Project Directory
 
-The project demonstrates the complete workflow of dataset preparation, feature extraction, Machine Learning model development, performance evaluation, GitHub version control and cloud application deployment.
+```bash
+cd Edited-Genuine-ML-Classification
+```
 
-12. Limitations and Future Enhancements
+### Step 3: Install Dependencies
 
-- The current system uses extracted numerical image features rather than direct end-to-end image classification.
-- ELA and texture features provide useful indicators but do not independently prove image manipulation.
-- Performance on other datasets and real-world images requires further evaluation.
-- Future improvements may include deep learning-based feature extraction, additional datasets, explainable AI and more robust image forgery detection techniques.
+```bash
+python -m pip install -r requirements.txt
+```
+
+The original development environment uses Python 3.14.
+Matching the specified dependency versions is recommended
+for compatibility with the saved model files.
+
+### Step 4: Run the Streamlit Application
+
+```bash
+python -m streamlit run app.py
+```
+
+### Step 5: Upload the Test Dataset
+
+Open the local URL displayed in the terminal and upload
+the provided `test_data.csv` file.
+
+### Optional: Retrain the Models
+
+The extracted numerical feature dataset is available in
+`dataset_features/image_features.csv`.
+
+Run the following command to retrain the five classifiers:
+
+```bash
+python train_models.py
+```
+
+The original CASIA 2.0 image dataset is not included in the
+repository due to its size. To repeat feature extraction,
+download the original dataset and update the dataset path
+in `extract_features.py`.
+
+## 13. Key Achievements
+
+- Successfully processed 12,614 authentic and tampered images.
+- Extracted 22 numerical features using ELA, LBP and statistical techniques.
+- Implemented and compared five machine learning classifiers.
+- Evaluated all models using six classification metrics.
+- Achieved 85.45% test accuracy and 90.24% recall using SVM.
+- Developed an interactive machine learning evaluation dashboard.
+- Implemented CSV input validation and error handling.
+- Deployed the application through Streamlit Community Cloud.
+
+## 14. Limitations
+
+- The current application accepts extracted numerical features
+  in CSV format rather than directly accepting image files.
+- ELA and LBP features provide useful indicators but cannot
+  independently prove image manipulation.
+- Results are based on a single stratified train-test split.
+- Related authentic and manipulated images may occur across
+  training and testing sets.
+- Additional source-grouped and independent dataset evaluation
+  is required to establish real-world generalization.
+
+## 15. Future Enhancements
+
+- Direct image upload and automatic feature extraction.
+- Hyperparameter tuning and cross-validation.
+- Deep learning-based image forgery detection.
+- Explainable AI for prediction interpretation.
+- Evaluation on independent image forgery datasets.
+- Localization of manipulated image regions.
+- Improved robustness against compression and resizing.
+
+## 16. Conclusion
+
+This project demonstrates the application of traditional machine
+learning algorithms to digital image forgery detection.
+
+Numerical features extracted using Error Level Analysis,
+Local Binary Patterns and statistical techniques were used
+to train and evaluate five classification models.
+
+Support Vector Machine achieved the strongest overall performance
+on the selected test dataset, with an accuracy of 85.45%,
+recall of 90.24% and MCC of 0.7124.
+
+The deployed Streamlit application provides an accessible platform
+for comparing classifiers and evaluating labelled image feature
+datasets through an interactive dashboard.
+
+## 17. Acknowledgments
+
+- CASIA 2.0 Image Tampering Detection Dataset creators.
+- Kaggle for providing access to the dataset.
+- Scikit-learn and Streamlit open-source communities.
+- Praveen (GitHub: Praveenksmp06) for collaboration on the
+  earlier version of this project.
+
+## GitHub Repository
+
+[Edited-Genuine-ML-Classification](https://github.com/sruthibk20/Edited-Genuine-ML-Classification)
