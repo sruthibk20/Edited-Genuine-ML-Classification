@@ -190,7 +190,7 @@ Bold values represent the highest performance achieved for each metric.
 | Evaluation Metric | Score |
 |---|---:|
 | Accuracy | 85.45% |
-| ROC-AUC | 92% approx. |
+| ROC-AUC | 0.9193 (91.93%) |
 | Precision | 77.60% |
 | Recall | 90.24% |
 | F1 Score | 83.45% |
@@ -414,8 +414,6 @@ datasets through an interactive dashboard.
 - CASIA 2.0 Image Tampering Detection Dataset creators.
 - Kaggle for providing access to the dataset.
 - Scikit-learn and Streamlit open-source communities.
-- Praveen (GitHub: Praveenksmp06) for collaboration on the
-  earlier version of this project.
 
 ## GitHub Repository
 
