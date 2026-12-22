@@ -71,7 +71,7 @@ These features are used as inputs to the five Machine Learning classification al
 
 3. GitHub Repository Link
 
-GitHub Repository: https://github.com/Praveenksmp06/Edited-Genuine-ML-Classification
+GitHub Repository: https://github.com/sruthibk20/Edited-Genuine-ML-Classification
 
 The repository contains:
 - Python source code for feature extraction and model training.
@@ -158,7 +158,7 @@ The following metrics were used to evaluate the classification models:
 
 An interactive web application was developed using Streamlit and deployed through Streamlit Community Cloud.
 
-Live Application: https://edited-genuine-ml-classifier.streamlit.app/
+Live Application: https://image-forensics-sruthi.streamlit.app/
 
 Application Features
 
